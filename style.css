@@ -1,0 +1,148 @@
+/* --- Base Setup --- */
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* --- Text Container --- */
+.svg-container {
+  position: relative;
+  z-index: 10;
+  width: 90vw;
+  max-width: 1200px;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* --- Animation Styles --- */
+.text-path {
+  fill: transparent;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  font-family: "Arial Black", sans-serif;
+  font-weight: 900;
+
+  /* JSで計算した長さをセット */
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+
+/* 2026: Hot Pink */
+.title-2026 {
+  font-size: 180px;
+  stroke: #fff; /* 最初は白 */
+  filter: drop-shadow(0 0 5px rgba(255, 0, 128, 0.8));
+  animation: draw-pink 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtitle: Cyan */
+.subtitle {
+  font-size: 45px;
+  stroke: #fff; /* 最初は白 */
+  letter-spacing: 15px;
+  filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.8));
+  animation: draw-cyan 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 0.2s;
+}
+
+/* 
+    Pink Animation 
+    0% -> 40%: 白い線で輪郭を描く
+    40% -> 50%: ピンク色に変化して塗りつぶし
+*/
+@keyframes draw-pink {
+  0% {
+    stroke-dashoffset: var(--len);
+    fill: transparent;
+    stroke: #fff;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  40% {
+    stroke-dashoffset: 0;
+    fill: transparent;
+    stroke: #fff;
+  }
+  50% {
+    fill: #ff00de;
+    stroke: #ff00de; /* 輪郭もピンクへ */
+    filter: drop-shadow(0 0 30px #ff00de) drop-shadow(0 0 60px #ff00de);
+  }
+  75% {
+    fill: #ff00de;
+    stroke: #ff00de;
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    fill: transparent;
+    stroke: #fff;
+  }
+}
+
+/* Cyan Animation */
+@keyframes draw-cyan {
+  0% {
+    stroke-dashoffset: var(--len);
+    fill: transparent;
+    stroke: #fff;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    fill: transparent;
+    stroke: #fff;
+  }
+  55% {
+    fill: #00ffea;
+    stroke: #00ffea; /* 輪郭もシアンへ */
+    filter: drop-shadow(0 0 20px #00ffea) drop-shadow(0 0 40px #00ffea);
+  }
+  75% {
+    fill: #00ffea;
+    stroke: #00ffea;
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    fill: transparent;
+    stroke: #fff;
+  }
+}
